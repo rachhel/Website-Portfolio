@@ -594,6 +594,29 @@
           <button
             class="play-item is-tall"
             style="--ar: 0.75"
+            type="button"
+            data-type="art"
+            data-cursor-label="Look closer"
+          >
+            <span class="play-media" data-shape="tall">
+              <img
+                src="assets/gallery/gall2.png"
+                alt="Van Gogh exhibit poster"
+                onerror="
+                  this.parentNode.classList.add('is-empty');
+                  this.remove();
+                "
+              />
+              <span class="play-empty" aria-hidden="true"
+                >Van Gogh exhibit poster</span
+              >
+            </span>
+            <span class="play-title">Van Gogh exhibit poster</span>
+            <span class="play-meta">InDesign · Type 1</span>
+          </button>
+          <button
+            class="play-item is-tall"
+            style="--ar: 0.75"
             data-fixed-shape
             data-fill
             type="button"
@@ -626,24 +649,50 @@
             data-type="art"
             data-cursor-label="Look closer"
           >
-            <span class="play-media" data-shape="tall">
+            <span class="play-media" data-shape="portrait">
               <img
-                src="assets/gallery/gall2.png"
-                alt="Van Gogh exhibit poster"
+                src="assets/gallery/peacock.png"
+                alt="Peacock"
                 onerror="
                   this.parentNode.classList.add('is-empty');
                   this.remove();
                 "
               />
-              <span class="play-empty" aria-hidden="true"
-                >Van Gogh exhibit poster</span
-              >
+              <span class="play-empty" aria-hidden="true">Peacock</span>
             </span>
-            <span class="play-title">Van Gogh exhibit poster</span>
-            <span class="play-meta">InDesign · Type 1</span>
+            <span class="play-title">Peacock</span>
+            <span class="play-meta">Acrylic · Personal</span>
           </button>
         </div>
         <div class="play-row is-build">
+          <!-- Sustainable Innovation Network: paste the live Netlify link in href -->
+          <a
+            class="play-item is-external is-wide"
+            style="--ar: 1.78"
+            data-type="builds"
+            href="https://sin-neu.netlify.app/"
+            target="_blank"
+            rel="noopener"
+            data-cursor-label="See it live"
+          >
+            <span class="play-media" data-shape="wide">
+              <video
+                src="assets/sin.mp4"
+                poster="assets/SINcover.png"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="auto"
+                aria-label="Sustainable Innovation Network website"
+              ></video>
+              <span class="play-empty" aria-hidden="true"
+                >Sustainable Innovation Network</span
+              >
+            </span>
+            <span class="play-title">Sustainable Innovation Network</span>
+            <span class="play-meta">Website redesign · UX research</span>
+          </a>
           <button
             class="play-item is-tall"
             style="--ar: 0.75"
@@ -666,27 +715,6 @@
             </span>
             <span class="play-title">Van Gogh exhibit poster II</span>
             <span class="play-meta">InDesign · Type 1</span>
-          </button>
-          <button
-            class="play-item is-tall"
-            style="--ar: 0.75"
-            type="button"
-            data-type="art"
-            data-cursor-label="Look closer"
-          >
-            <span class="play-media" data-shape="portrait">
-              <img
-                src="assets/gallery/peacock.png"
-                alt="Peacock"
-                onerror="
-                  this.parentNode.classList.add('is-empty');
-                  this.remove();
-                "
-              />
-              <span class="play-empty" aria-hidden="true">Peacock</span>
-            </span>
-            <span class="play-title">Peacock</span>
-            <span class="play-meta">Acrylic · Personal</span>
           </button>
           <a
             class="play-item is-external is-wide"
