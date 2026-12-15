@@ -1,3 +1,7 @@
+:root {
+  --radius: 6px;
+}
+
 /* General Navbar Styling */
 .navbar {
     --bs-navbar-padding-x: 1rem;
@@ -129,7 +133,7 @@ h1,h2,h3,h4,h5 {
   .videosample video {
     width: 100%; /* Ensures the video takes the full width of its container */
     height: auto; /* Maintains the video's aspect ratio */
-    border-radius: 10px; /* Optional: rounded corners */
+    border-radius: var(--radius); /* Optional: rounded corners */
   }
   
 .text-content {
@@ -157,7 +161,7 @@ h1,h2,h3,h4,h5 {
 .phone-video mar  {
     max-width: 300px; /* Adjust this value to set the width */
     height: auto; /* Maintains aspect ratio */
-    border-radius: 10px; /* Adds rounded corners */
+    border-radius: var(--radius); /* Adds rounded corners */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Adds subtle shadow */
     margin: 0 auto; /* Centers the video */
   }

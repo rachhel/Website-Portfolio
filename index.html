@@ -96,7 +96,7 @@
         width: 100%;
         aspect-ratio: 4 / 3;
         max-height: 64vh;
-        border-radius: 6px;
+        border-radius: var(--radius);
         overflow: hidden;
         box-shadow:
           0 1px 0 rgba(255, 255, 255, 0.6) inset,
@@ -988,7 +988,7 @@
         position: relative;
         height: 220px;
         border: 1px solid #0a0a0a;
-        border-radius: 8px;
+        border-radius: var(--radius);
         overflow: hidden;
         background: #fff;
         outline: none;
@@ -1170,7 +1170,123 @@
       crossorigin="anonymous"
       async
     ></script>
-  </head>
+    <style>
+    /* ---------- cursor: a small black star that turns chrome on the fun parts ---------- */
+    .cursor,
+    .cursor-ring {
+      display: none !important;
+    }
+    html.star-cursor,
+    html.star-cursor * {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20'><path d='M10 1 L11.3 8.7 L19 10 L11.3 11.3 L10 19 L8.7 11.3 L1 10 L8.7 8.7 Z' fill='%230a0a0a' stroke='%23fff' stroke-width='0.8'/></svg>") 9 9, auto !important;
+    }
+    html.star-cursor [data-cursor-theme="dark"],
+    html.star-cursor [data-cursor-theme="dark"] * {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20'><path d='M10 1 L11.3 8.7 L19 10 L11.3 11.3 L10 19 L8.7 11.3 L1 10 L8.7 8.7 Z' fill='%23f4f4f2' stroke='%230a0a0a' stroke-width='0.8'/></svg>") 9 9, auto !important;
+    }
+    html.star-cursor a, html.star-cursor a *,
+    html.star-cursor button, html.star-cursor button *,
+    html.star-cursor [role="button"], html.star-cursor [role="button"] *,
+    html.star-cursor label, html.star-cursor label *,
+    html.star-cursor summary, html.star-cursor summary *,
+    html.star-cursor select, html.star-cursor select *,
+    html.star-cursor .project-card, html.star-cursor .project-card *,
+    html.star-cursor [data-cursor="link"], html.star-cursor [data-cursor="link"] *,
+    html.star-cursor [data-delight], html.star-cursor [data-delight] *,
+    html.star-cursor .hero-name, html.star-cursor .hero-name *,
+    html.star-cursor .section-title, html.star-cursor .section-title *,
+    html.star-cursor .cs-title, html.star-cursor .cs-title *,
+    html.star-cursor .play-title-main, html.star-cursor .play-title-main *,
+    html.star-cursor .rack-sign, html.star-cursor .rack-sign *,
+    html.star-cursor .hang, html.star-cursor .hang *,
+    html.star-cursor .project-card, html.star-cursor .project-card *,
+    html.star-cursor #pinStage, html.star-cursor #pinStage *,
+    html.star-cursor .shelf-item, html.star-cursor .shelf-item *,
+    html.star-cursor .play-item, html.star-cursor .play-item *,
+    html.star-cursor .cs-song-btn, html.star-cursor .cs-song-btn * {
+      cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f4f4f2'/><stop offset='0.42' stop-color='%238a8a87'/><stop offset='0.5' stop-color='%23ffffff'/><stop offset='0.62' stop-color='%237a7a76'/><stop offset='1' stop-color='%231e1e1e'/></linearGradient></defs><path d='M12 1 L13.6 10.4 L23 12 L13.6 13.6 L12 23 L10.4 13.6 L1 12 L10.4 10.4 Z' fill='url(%23g)' stroke='%23222' stroke-width='0.8'/></svg>") 12 12, pointer !important;
+    }
+    html.star-cursor input:not([type="button"]):not([type="submit"]),
+    html.star-cursor textarea {
+      cursor: text !important;
+    }
+
+    .cursor-label.has-text {
+      opacity: 1 !important;
+    }
+    </style>
+      <style>
+        /* On the homepage, only Rachel's name gets the chrome cursor. */
+        .hero--pad .hero-name,
+        .hero--pad .hero-name-line {
+          width: fit-content;
+          max-width: 100%;
+        }
+        html.star-cursor body *:not(.hero-name-line) {
+          cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20'><path d='M10 1 L11.3 8.7 L19 10 L11.3 11.3 L10 19 L8.7 11.3 L1 10 L8.7 8.7 Z' fill='%230a0a0a' stroke='%23fff' stroke-width='0.8'/></svg>") 9 9, auto !important;
+        }
+        html.star-cursor body [data-cursor-theme="dark"],
+        html.star-cursor body [data-cursor-theme="dark"] * {
+          cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20'><path d='M10 1 L11.3 8.7 L19 10 L11.3 11.3 L10 19 L8.7 11.3 L1 10 L8.7 8.7 Z' fill='%23f4f4f2' stroke='%230a0a0a' stroke-width='0.8'/></svg>") 9 9, auto !important;
+        }
+        html.star-cursor body .hero-name-line,
+        html.star-cursor body .hero-name-line *,
+        html.star-cursor body a:not(.hero-name-line),
+        html.star-cursor body a:not(.hero-name-line) *,
+        html.star-cursor body #padReset,
+        html.star-cursor body #padReset * {
+          cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f4f4f2'/><stop offset='0.42' stop-color='%238a8a87'/><stop offset='0.5' stop-color='%23ffffff'/><stop offset='0.62' stop-color='%237a7a76'/><stop offset='1' stop-color='%231e1e1e'/></linearGradient></defs><path d='M12 1 L13.6 10.4 L23 12 L13.6 13.6 L12 23 L10.4 13.6 L1 12 L10.4 10.4 Z' fill='url(%23g)' stroke='%23222' stroke-width='0.8'/></svg>") 12 12, pointer !important;
+        }
+      </style>
+    <style>
+      /* ---------- winner sash on the Momento card ---------- */
+      .card-frame .win-sash {
+        position: absolute;
+        top: 5px;
+        right: 5px;
+        z-index: 7;
+        width: 150px;
+        height: 150px;
+        overflow: hidden;
+        pointer-events: none;
+        border-top-right-radius: 2px;
+      }
+      .card-frame .win-sash span {
+        position: absolute;
+        top: 32px;
+        right: -46px;
+        width: 210px;
+        padding: 9px 0;
+        text-align: center;
+        background: #0a0a0a;
+        color: #fff;
+        font-family: "Inter Tight", "DM Sans", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.24em !important;
+        text-transform: uppercase !important;
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.22) inset,
+          0 6px 12px rgba(0, 0, 0, 0.3);
+        transform: rotate(45deg) translateY(-90px);
+        transition: transform 0.45s cubic-bezier(0.3, 1.3, 0.5, 1);
+      }
+      .project-card:hover .win-sash span,
+      .card-link:focus-visible .win-sash span {
+        transform: rotate(45deg) translateY(0);
+      }
+      @media (hover: none) {
+        .card-frame .win-sash span {
+          transform: rotate(45deg) translateY(0);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card-frame .win-sash span {
+          transition: none;
+        }
+      }
+    </style>
+    </head>
 
   <body id="page-top">
     <div class="cursor" id="cursor"></div>
@@ -1221,7 +1337,7 @@
             <span class="hero-name-line" id="nameLine2">Chen</span>
           </h1>
           <p class="hero-lede">
-            Design engineer, bridging design and code<br class="lede-break" />
+            Design engineer 
             with a product mindset.
           </p>
         </div>
@@ -1240,9 +1356,9 @@
               type="button"
               class="pad-reset"
               id="padReset"
-              data-cursor-label="Fix it"
+              data-cursor-label="New message"
             >
-              Reset <span aria-hidden="true">↺</span>
+              New message <span aria-hidden="true">↺</span>
             </button>
           </figcaption>
         </figure>
@@ -1279,7 +1395,7 @@
         <div class="fact">
           <p class="fact-label">Previously</p>
           <p class="fact-value">
-            Coded and designed at<br />
+            Software engineer and Designer at<br />
             <a
               href="https://www.bose.com"
               target="_blank"
@@ -1402,6 +1518,8 @@
         <div class="project-card card-1">
           <a href="momento.html" class="card-link">
             <div class="card-frame">
+              <!-- winner sash: folds across the top corner on hover -->
+              <span class="win-sash"><span>Winner</span></span>
               <div class="card-inner">
                 <div class="card-img-wrap">
                   <video
@@ -2409,33 +2527,33 @@
         const CLICKABLE =
           'a, button, [role="button"], input, select, textarea, label, summary, .project-card, [data-cursor="link"]';
 
-        function initChromeCursor({
-          dot = document.getElementById("cursor"),
-          ring = document.getElementById("cursorRing"),
-          spacing = 14, // px of mouse travel between stars
-          maxStars = 90,
-        } = {}) {
+        function initChromeCursor({ spacing = 14, maxStars = 90 } = {}) {
+          /**
+           * Star cursor.
+           *  - Everywhere: a small flat black star (white on dark areas).
+           *  - On links and the fun parts (titles, project cards, tags, the pin...):
+           *    it turns into the chrome star.
+           *  - The sparkle trail only happens over the fun parts.
+           *  - A click anywhere gives a small burst; on a fun part, a bigger one.
+           *  - Links still show the black label pill.
+           *  - Touch devices keep their normal behaviour.
+           */
+          const CLICKABLE =
+            'a, button, [role="button"], input, select, textarea, label, summary, .project-card, [data-cursor="link"]';
+          const DELIGHT =
+            '[data-delight], .hero-name, .section-title, .cs-title, .play-title-main, .rack-sign, .hang, .project-card, #pinStage, .shelf-item, .play-item, .cs-song-btn';
           const finePointer = window.matchMedia(
             "(hover: hover) and (pointer: fine)",
           ).matches;
-          if (!finePointer || !dot || !ring) {
+          if (!finePointer) {
             document.documentElement.classList.add("native-cursor");
             return () => {};
           }
           const reduced = window.matchMedia(
             "(prefers-reduced-motion: reduce)",
           ).matches;
-          document.documentElement.classList.add("chrome-cursor");
+          document.documentElement.classList.add("star-cursor");
 
-          // Arrow that appears inside the ring in link state.
-          if (!ring.querySelector(".cursor-arrow")) {
-            ring.insertAdjacentHTML(
-              "beforeend",
-              '<svg class="cursor-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 L9 3 M4.5 3 H9 V7.5"/></svg>',
-            );
-          }
-
-          // Full-screen canvas for the star trail.
           const c = document.createElement("canvas");
           c.className = "cursor-stars";
           c.setAttribute("aria-hidden", "true");
@@ -2455,7 +2573,6 @@
           resize();
           window.addEventListener("resize", resize);
 
-          // Pre-render a few chrome star sprites so drawing stays cheap.
           const sprites = [
             ["#e8e8e6", "#8a8a87", "#2c2c2a"],
             ["#ffffff", "#6e6d69", "#1a1a1a"],
@@ -2496,9 +2613,7 @@
             const a = burst
               ? Math.random() * Math.PI * 2
               : Math.PI / 2 + (Math.random() - 0.5) * 1.6;
-            const sp = burst
-              ? 2 + Math.random() * 3
-              : 0.4 + Math.random() * 0.9;
+            const sp = burst ? 2 + Math.random() * 3 : 0.4 + Math.random() * 0.9;
             stars.push({
               x,
               y,
@@ -2516,14 +2631,11 @@
 
           let mx = -100,
             my = -100,
-            rx = -100,
-            ry = -100;
-          let lastX = null,
+            lastX = null,
             lastY = null,
-            travel = 0;
-          let mode = "default";
-          let trail = true;
-          let shown = false;
+            travel = 0,
+            trail = false,
+            mode = "default";
 
           const label = document.createElement("div");
           label.className = "cursor-label";
@@ -2548,11 +2660,10 @@
             if (a) {
               const href = a.getAttribute("href") || "";
               if (href.startsWith("mailto:")) return "Say hi";
-              if (/linkedin/i.test(href)) return "Let\u2019s connect";
-              if (/\.pdf$/i.test(href)) return "Open r\u00e9sum\u00e9";
+              if (/linkedin/i.test(href)) return "Let’s connect";
+              if (/\.pdf$/i.test(href)) return "Open résumé";
               if (href.startsWith("#")) return "Take me there";
-              if (a.target === "_blank" || /^https?:/i.test(href))
-                return "Open";
+              if (a.target === "_blank" || /^https?:/i.test(href)) return "Open";
               return "Go";
             }
             if (hit.closest(".navbar-toggler")) return "Menu";
@@ -2562,73 +2673,54 @@
           const setLabel = (t) => {
             if (t === labelText) return;
             labelText = t;
-            if (t) label.textContent = t; // keep old text while it fades out
+            if (t) label.textContent = t;
             label.classList.toggle("has-text", !!t);
           };
-
           const setMode = (target) => {
             const el = target && target.closest ? target : null;
             const hit = el && el.closest(CLICKABLE);
-            const link = !!hit;
             setLabel(hit ? labelFor(el) : "");
-            const next = link ? "link" : "default";
+            const next = hit ? "link" : "default";
             if (next !== mode) {
               mode = next;
-              document.body.classList.toggle("hovering", link); // keeps your existing CSS hook
-              document.body.classList.toggle("cursor-link", link);
+              document.body.classList.toggle("hovering", !!hit);
+              document.body.classList.toggle("cursor-link", !!hit);
             }
-            trail = !link && !(el && el.closest("[data-no-stars]"));
-            document.body.classList.toggle(
-              "cursor-dark",
-              !!(el && el.closest('[data-cursor-theme="dark"]')),
-            );
+            // the trail only runs over the fun parts
+            trail = !!(el && el.closest(DELIGHT) && !el.closest("[data-no-stars]"));
           };
+          const isDelight = (el) =>
+            !!(el && el.closest && el.closest(DELIGHT) && !el.closest("[data-no-stars]"));
 
           const onMove = (e) => {
             mx = e.clientX;
             my = e.clientY;
-            if (!shown) {
-              shown = true;
-              rx = mx;
-              ry = my;
-              document.body.classList.add("cursor-visible");
-            }
             setMode(e.target);
-            dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
-            label.style.transform = `translate3d(${mx + 12}px, ${my + 14}px, 0)`;
+            label.style.transform = `translate3d(${mx + 14}px, ${my + 16}px, 0)`;
             if (trail && lastX !== null) {
               travel += Math.hypot(mx - lastX, my - lastY);
               while (travel > spacing) {
                 travel -= spacing;
-                spawn(
-                  mx + (Math.random() - 0.5) * 6,
-                  my + (Math.random() - 0.5) * 6,
-                );
+                spawn(mx + (Math.random() - 0.5) * 6, my + (Math.random() - 0.5) * 6);
               }
             }
             lastX = mx;
             lastY = my;
           };
           const onDown = (e) => {
-            document.body.classList.add("cursor-press");
-            if (trail)
-              for (let i = 0; i < 12; i++) spawn(e.clientX, e.clientY, true);
+            // a click anywhere: a small burst; on a fun part: a bigger one
+            if (e.target.closest && e.target.closest("[data-no-stars]")) return;
+            const n = isDelight(e.target) ? 14 : 8;
+            for (let i = 0; i < n; i++) spawn(e.clientX, e.clientY, true);
           };
           const onUp = () => {
-            document.body.classList.remove("cursor-press");
-            // a click can change what the label should say (e.g. a tag flipping)
             setTimeout(() => setMode(document.elementFromPoint(mx, my)), 0);
           };
           const onLeave = () => {
-            shown = false;
             lastX = null;
-            document.body.classList.remove("cursor-visible");
+            setLabel("");
           };
-          // Re-check what's under the cursor after scroll (links move under a still mouse).
-          const onScroll = () => {
-            if (!shown) return;
-            setMode(document.elementFromPoint(mx, my));
-          };
+          const onScroll = () => setMode(document.elementFromPoint(mx, my));
 
           document.addEventListener("pointermove", onMove, { passive: true });
           document.addEventListener("pointerdown", onDown);
@@ -2638,10 +2730,6 @@
 
           let raf = 0;
           const loop = () => {
-            rx += (mx - rx) * 0.16;
-            ry += (my - ry) * 0.16;
-            ring.style.transform = `translate3d(${rx}px, ${ry}px, 0) translate(-50%, -50%)`;
-
             ctx.clearRect(0, 0, W, H);
             for (let i = stars.length - 1; i >= 0; i--) {
               const s = stars[i];
@@ -2679,7 +2767,6 @@
             c.remove();
           };
         }
-
         window.initChromeCursor = initChromeCursor;
       })();
     </script>
@@ -2718,9 +2805,52 @@
       pad.className = "hero-sequins hero-sequins--" + PAD_STYLE;
       if (PAD_STYLE === "stone") pad.removeAttribute("data-cursor-theme");
 
+      // Edit these messages; keep at least six unique entries to avoid repeats in five loads.
+      const PAD_MESSAGES = [
+        "So happy\nyou're here",
+        "If you're reading\nthis, you rock",
+        "Hope you're having\nan amazing day",
+        "Thanks for\nstopping by",
+        "You're a bright\nspot today",
+        "Sending a little\njoy your way",
+      ];
+      const PAD_MESSAGE_HISTORY_KEY = "portfolio-sequin-message-history";
+      const PAD_MESSAGE_HISTORY_LIMIT = 5;
+      const choosePadMessage = () => {
+        let history = [];
+        try {
+          const storedHistory = localStorage.getItem(PAD_MESSAGE_HISTORY_KEY);
+          const parsedHistory = storedHistory ? JSON.parse(storedHistory) : [];
+          if (Array.isArray(parsedHistory)) {
+            history = parsedHistory
+              .filter((message) => PAD_MESSAGES.includes(message))
+              .slice(-PAD_MESSAGE_HISTORY_LIMIT);
+          }
+        } catch (error) {
+          console.error("Unable to read recent sequin messages.", error);
+        }
+
+        const available = PAD_MESSAGES.filter(
+          (message) => !history.includes(message),
+        );
+        const choices = available.length ? available : PAD_MESSAGES;
+        const message = choices[Math.floor(Math.random() * choices.length)];
+        try {
+          localStorage.setItem(
+            PAD_MESSAGE_HISTORY_KEY,
+            JSON.stringify(
+              [...history, message].slice(-PAD_MESSAGE_HISTORY_LIMIT),
+            ),
+          );
+        } catch (error) {
+          console.error("Unable to save recent sequin messages.", error);
+        }
+        return message;
+      };
+
       const phone = window.matchMedia("(max-width: 600px)");
       const wall = new SequinWall(pad, {
-        text: "so happy\nyou\u2019re here",
+        text: choosePadMessage(),
         fontFamily:
           '"Heros Web", "Helvetica Neue", Helvetica, Arial, sans-serif',
         fontStyle: "normal",
@@ -2734,10 +2864,13 @@
         cursor: "none",
       });
 
-      /* reset button: wipe the pad back to matte and brush the message in again */
+      /* Show another message when the pad is reset. */
       document
         .getElementById("padReset")
-        .addEventListener("click", () => wall.replay());
+        .addEventListener("click", () => {
+          wall.setText(choosePadMessage());
+          wall.replay();
+        });
 
       /* ---------- chrome star cursor (replaces the old cursor code) ---------- */
       initChromeCursor();

@@ -1,3 +1,7 @@
+:root {
+  --radius: 6px;
+}
+
 /* General Navbar Styling */
 .navbar {
   --bs-navbar-padding-x: 1rem;
@@ -141,7 +145,7 @@ h1,h2,h3,h4,h5 {
 .image-content img {
   max-width: 100%;
   height: auto;
-  border-radius: 5px;
+  border-radius: var(--radius);
 }
 
 /* Process Section */
@@ -181,7 +185,7 @@ p {
     border: none ;
     padding: 0.75rem 1.25rem;
     font-size: 1rem ;
-    border-radius: 15px ;
+    border-radius: var(--radius) ;
     text-decoration: none ;
     transition: background-color 0.3s ease-in-out, transform 0.2s ease-in-out ;
     margin-top: 20rem;
@@ -193,7 +197,7 @@ p {
   }
   
   .ratio {
-    border-radius: 10px; /* Optional: Rounded corners for the video */
+    border-radius: var(--radius); /* Optional: Rounded corners for the video */
     overflow: hidden; /* Ensure the corners stay rounded */
   }
 
@@ -217,7 +221,7 @@ p {
   
   .vision-card img {
     max-width: 200rem;
-    border-radius: 8px;
+    border-radius: var(--radius);
   }
   
   .vision-card p {
@@ -231,7 +235,7 @@ p {
   .wireframe-image img {
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: var(--radius);
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
   }
   .final-section .media-container {
@@ -240,7 +244,7 @@ p {
   padding-bottom: 59%; /* Adjusted for video aspect ratio */
   position: relative;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: var(--radius);
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
   margin-bottom: 1rem; /* Adds spacing below videos */
 }
@@ -287,7 +291,7 @@ p {
   .img-fluid {
     max-width: 100%;
     height: auto;
-    border-radius: 8px;
+    border-radius: var(--radius);
   }
   
   .shadow {

@@ -466,7 +466,7 @@ a.navbar-brand {
 .hero-sequins--noir,
 .hero-sequins--black {
   background: var(--ink) !important;
-  border-radius: 8px !important;
+  border-radius: var(--radius) !important;
   box-shadow: none !important;
 }
 /* caption under the pad: "↳ Brush the sequins" */
@@ -544,4 +544,42 @@ footer a:hover {
 }
 .sidebar-link.active {
   border-left-color: var(--ink) !important;
+}
+
+/* ---------- one corner radius for every image, video, card and box ---------- */
+:root {
+  --radius: 6px;
+}
+.card-frame,
+.hero-sequins,
+.runway-stage,
+.cs-cover img,
+.cs-img img,
+.cs-img video,
+.cs-made-card,
+.journey,
+.bu-map,
+.bu-vid,
+.bu-videos video,
+.bu-reflect img,
+.bu-vs-art,
+.al-vs-art,
+.ca-col,
+.mo-video,
+.mo-stat,
+.mo-setup,
+.mo-trio img,
+.mo-reflect img,
+.cs-inline-player iframe,
+.about-photo-frame,
+.about-photo-frame img,
+.exp-card {
+  border-radius: var(--radius) !important;
+}
+.exp-tag,
+.vt-tag,
+.tl-filter,
+.vt-marker span,
+.itinerary span:not(.itin-arrow) {
+  border-radius: 999px !important;
 }
