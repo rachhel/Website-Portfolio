@@ -2462,7 +2462,7 @@
           const CLICKABLE =
             'a, button, [role="button"], input, select, textarea, label, summary, .project-card, [data-cursor="link"]';
           const DELIGHT =
-            '[data-delight], .hero-name, .section-title, .cs-title, .play-title-main, .rack-sign, .hang, .project-card, #pinStage, .shelf-item, .play-item, .cs-song-btn, .vt-item, .involvement-item, .exp-card';
+            '[data-delight], .hero-name, .section-title, .cs-title, .play-title-main, .rack-sign, .hang, .project-card, #pinStage, .shelf-item, .play-item, .cs-song-btn, .vt-item, .involvement-item, .exp-card, .about-name';
           const finePointer = window.matchMedia(
             "(hover: hover) and (pointer: fine)",
           ).matches;
@@ -3117,8 +3117,8 @@
         // (big head, long glossy black hair, navy baby tee, black flares, platforms, iced coffee)
         const SKIN = "#efcdb4",
           SKIN_SH = "#e2b89b";
-        const NAVY = "#1f2e57",
-          NAVY_BACK = "#16213f";
+        const NAVY = "#0a0a0a", // tee is black now (name kept so nothing else breaks)
+          NAVY_BACK = "#222222";
         const JEANS = "#111111",
           JEANS_BACK = "#2c2c2c",
           HAIR = "#0b0b0b";
@@ -3157,10 +3157,12 @@
           ctx.beginPath();
           ctx.moveTo(fx - 3, fy);
           ctx.lineTo(fx + 5.5, fy + 0.5);
-          ctx.lineTo(fx + 5.5, fy + 4.5);
-          ctx.lineTo(fx - 3, fy + 4.5);
+          ctx.lineTo(fx + 5.5, fy + 7);
+          ctx.lineTo(fx - 3, fy + 7);
           ctx.closePath();
           ctx.fill();
+          ctx.fillStyle = "rgba(255,255,255,0.25)"; // little shine line on the platform
+          ctx.fillRect(fx - 2.6, fy + 3.2, 7.6, 0.9);
         };
         const swingArm = (sx, sy, up, bend, sleeve) => {
           const ex = sx + Math.sin(up) * 9,
@@ -3210,7 +3212,7 @@
         };
 
         const drawModel = (x, yOff) => {
-          const base = ground - yOff - 4.5; // platforms add height
+          const base = ground - yOff - 7; // platforms add height
           const air = yOff > 0;
           const still = !air && state !== "play";
           const s = Math.sin(walk),
@@ -3298,38 +3300,29 @@
           ctx.beginPath();
           ctx.ellipse(hx0 + 1, hy0, 8.2, 9.2, 0.08, 0, Math.PI * 2);
           ctx.fill();
-          // blush
-          ctx.fillStyle = BLUSH;
+          // blush: soft, same size, right under each eye
+          ctx.fillStyle = "rgba(240,120,140,0.28)";
           ctx.beginPath();
-          ctx.ellipse(hx0 + 5.5, hy0 + 3.6, 2.2, 1.3, 0, 0, Math.PI * 2);
+          ctx.ellipse(hx0 + 5.6, hy0 + 3.1, 1.6, 0.85, 0, 0, Math.PI * 2);
           ctx.fill();
-          // eyes: big almond shapes with a catchlight + a lash flick
-          const eye = (ex, ey, rx, ry) => {
+          ctx.beginPath();
+          ctx.ellipse(hx0 - 0.1, hy0 + 3.1, 1.6, 0.85, 0, 0, Math.PI * 2);
+          ctx.fill();
+          // eyes: same size dots with a sparkle and two tiny lashes at the back corner
+          const eye = (ex, ey) => {
             ctx.fillStyle = "#0a0a0a";
             ctx.beginPath();
-            ctx.ellipse(ex, ey, rx, ry, 0, 0, Math.PI * 2);
+            ctx.ellipse(ex, ey + 0.3, 1, 1.2, 0, 0, Math.PI * 2);
             ctx.fill();
             ctx.fillStyle = "#fff";
             ctx.beginPath();
-            ctx.arc(
-              ex + rx * 0.35,
-              ey - ry * 0.35,
-              Math.max(0.6, rx * 0.35),
-              0,
-              Math.PI * 2,
-            );
+            ctx.arc(ex + 0.35, ey - 0.1, 0.33, 0, Math.PI * 2);
             ctx.fill();
-            limb(
-              ex + rx * 0.6,
-              ey - ry * 0.7,
-              ex + rx * 1.4,
-              ey - ry * 1.3,
-              0.8,
-              "#0a0a0a",
-            );
+            limb(ex - 0.7, ey - 0.45, ex - 1.25, ey - 0.8, 0.35, "#0a0a0a");
+            limb(ex - 0.35, ey - 0.75, ex - 0.7, ey - 1.2, 0.35, "#0a0a0a");
           };
-          eye(hx0 + 5.4, hy0 + 0.2, 1.7, 2.1);
-          eye(hx0 - 0.4, hy0 + 0.2, 1.3, 1.9);
+          eye(hx0 + 5.2, hy0 + 0.3);
+          eye(hx0 - 0.4, hy0 + 0.3);
           // brows
           ctx.strokeStyle = "#2a1a14";
           ctx.lineWidth = 0.7;
@@ -3341,14 +3334,23 @@
           ctx.moveTo(hx0 - 2, hy0 - 3.4);
           ctx.quadraticCurveTo(hx0 - 0.6, hy0 - 4.3, hx0 + 0.7, hy0 - 3.6);
           ctx.stroke();
-          // glossy lips
-          ctx.fillStyle = LIPS;
+          // glossy lips with a soft smile
+          ctx.fillStyle = "#cf6f7d";
           ctx.beginPath();
-          ctx.ellipse(hx0 + 3.6, hy0 + 5.8, 2, 1.1, 0, 0, Math.PI * 2);
+          ctx.moveTo(hx0 + 1.6, hy0 + 5.6);
+          ctx.quadraticCurveTo(hx0 + 2.6, hy0 + 4.6, hx0 + 3.4, hy0 + 5.1);
+          ctx.quadraticCurveTo(hx0 + 4.3, hy0 + 4.5, hx0 + 5.4, hy0 + 5.5);
+          ctx.quadraticCurveTo(hx0 + 3.6, hy0 + 7.8, hx0 + 1.6, hy0 + 5.6);
           ctx.fill();
+          ctx.strokeStyle = "#9a4655";
+          ctx.lineWidth = 0.4;
+          ctx.beginPath();
+          ctx.moveTo(hx0 + 1.5, hy0 + 5.3);
+          ctx.quadraticCurveTo(hx0 + 3.5, hy0 + 6.5, hx0 + 5.5, hy0 + 5.2);
+          ctx.stroke();
           ctx.fillStyle = "rgba(255,255,255,0.85)";
           ctx.beginPath();
-          ctx.arc(hx0 + 4.2, hy0 + 5.4, 0.45, 0, Math.PI * 2);
+          ctx.ellipse(hx0 + 3.9, hy0 + 6.3, 0.55, 0.25, 0, 0, Math.PI * 2);
           ctx.fill();
 
           // hair on top: side part, glossy shine, front strand over the shoulder
@@ -3367,12 +3369,54 @@
           ctx.beginPath();
           ctx.arc(hx0 + 0.5, hy0 - 2, 7.4, -2.4, -1.5);
           ctx.stroke();
-          // tiny gold hoop
-          ctx.strokeStyle = "#c9a24a";
-          ctx.lineWidth = 0.9;
+          // middle part like real Rachel: a parting line + hair over both temples
+          ctx.fillStyle = HAIR;
           ctx.beginPath();
-          ctx.arc(hx0 - 2.6, hy0 + 6.6, 1.6, 0, Math.PI * 2);
+          ctx.moveTo(hx0 + 2.2, hy0 - 9.6);
+          ctx.quadraticCurveTo(hx0 + 7.6, hy0 - 8, hx0 + 8.8, hy0 - 1.5);
+          ctx.quadraticCurveTo(hx0 + 6.6, hy0 - 5, hx0 + 2.6, hy0 - 7.6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.strokeStyle = "rgba(255,255,255,0.35)";
+          ctx.lineWidth = 0.5;
+          ctx.beginPath();
+          ctx.moveTo(hx0 + 2.4, hy0 - 10);
+          ctx.lineTo(hx0 + 2.5, hy0 - 7.8);
           ctx.stroke();
+          // shiny streaks down her hair
+          ctx.strokeStyle = "rgba(255,255,255,0.5)";
+          ctx.lineWidth = 0.55;
+          ctx.lineCap = "round";
+          [[-6.8, 2, -7.6, 14], [-8.4, 6, -9.4, 22], [-5.2, 8, -5.6, 18]].forEach(([a1, b1, c1, d1]) => {
+            ctx.beginPath();
+            ctx.moveTo(hx0 + a1, hy0 + b1);
+            ctx.quadraticCurveTo(hx0 + a1 - 1.2, hy0 + (b1 + d1) / 2, hx0 + c1, hy0 + d1);
+            ctx.stroke();
+          });
+          // layered silver necklaces with a little star charm
+          const silver = ctx.createLinearGradient(x - 4, shY, x + 5, shY + 5);
+          silver.addColorStop(0, "#7d7d7a");
+          silver.addColorStop(0.35, "#ffffff");
+          silver.addColorStop(0.55, "#9a9a97");
+          silver.addColorStop(1, "#e9e9e7");
+          ctx.strokeStyle = silver;
+          ctx.lineWidth = 0.55;
+          ctx.beginPath();
+          ctx.moveTo(x - 1.6, shY - 1);
+          ctx.quadraticCurveTo(x + 1.2, shY + 3.4, x + 3.8, shY - 0.6);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(x - 2.2, shY - 0.6);
+          ctx.quadraticCurveTo(x + 1.2, shY + 5.2, x + 4.4, shY);
+          ctx.stroke();
+          ctx.fillStyle = silver;
+          ctx.beginPath();
+          for (let i = 0; i < 8; i++) {
+            const an = (i * Math.PI) / 4 - Math.PI / 2, rr = i % 2 ? 0.42 : 1.1;
+            ctx.lineTo(x + 1.3 + Math.cos(an) * rr, shY + 4.6 + Math.sin(an) * rr);
+          }
+          ctx.closePath();
+          ctx.fill();
 
           // front arm holding the iced coffee (raised when she jumps)
           const sx = x + 1,
