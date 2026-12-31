@@ -385,10 +385,15 @@
         flex-direction: column;
         align-items: center;
       }
-      .play-box img {
+      .play-box img,
+      .play-box video {
         max-width: 100%;
         max-height: calc(100vh - 170px);
         object-fit: contain;
+      }
+      .play-box img[hidden],
+      .play-box video[hidden] {
+        display: none;
       }
       .play-box figcaption {
         margin-top: 14px;
@@ -964,6 +969,7 @@
       </button>
       <figure>
         <img id="playBoxImg" alt="" />
+        <video id="playBoxVid" muted loop playsinline hidden></video>
         <figcaption id="playBoxCap"></figcaption>
       </figure>
     </div>
@@ -1356,8 +1362,11 @@
         const boxImg = document.getElementById("playBoxImg");
         const boxCap = document.getElementById("playBoxCap");
         let lastFocus = null;
+        const boxVid = document.getElementById("playBoxVid");
         const close = () => {
           box.hidden = true;
+          boxVid.pause();
+          boxVid.removeAttribute("src");
           document.body.style.overflow = "";
           if (lastFocus) lastFocus.focus();
         };
@@ -1366,10 +1375,20 @@
           .forEach((it) =>
             it.addEventListener("click", () => {
               const img = it.querySelector("img");
-              if (!img) return;
+              const vid = it.querySelector("video");
+              if (!img && !vid) return;
               lastFocus = it;
-              boxImg.src = img.src;
-              boxImg.alt = img.alt;
+              boxImg.hidden = !img;
+              boxVid.hidden = !vid;
+              if (img) {
+                boxImg.src = img.src;
+                boxImg.alt = img.alt;
+              } else {
+                boxVid.src = vid.currentSrc || vid.src;
+                boxVid.setAttribute("aria-label", vid.getAttribute("aria-label") || "");
+                boxVid.currentTime = vid.currentTime || 0;
+                boxVid.play().catch(() => {});
+              }
               boxCap.textContent =
                 it.querySelector(".play-title").textContent +
                 " · " +
