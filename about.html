@@ -210,8 +210,8 @@
         grid-template-columns: minmax(0, 1fr) !important;
         max-width: 1040px;
       }
-      /* timeline centered on the page: dates left of the spine, roles right */
       @media (min-width: 901px) {
+        /* timeline centered on the page */
         #experience.about-section {
           max-width: none;
         }
@@ -222,16 +222,6 @@
         .tl-filters {
           justify-content: center;
           margin-bottom: 2.5rem !important;
-        }
-        .vt-item,
-        .vt-marker {
-          grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr) !important;
-        }
-        .vt-list::before {
-          left: 50% !important;
-        }
-        .vt-date {
-          padding-right: 4px;
         }
       }
       @media (max-width: 900px) {
@@ -543,26 +533,20 @@
     html.star-cursor [data-cursor-theme="dark"] * {
       cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 20 20'><path d='M10 1 L11.3 8.7 L19 10 L11.3 11.3 L10 19 L8.7 11.3 L1 10 L8.7 8.7 Z' fill='%23f4f4f2' stroke='%230a0a0a' stroke-width='0.8'/></svg>") 9 9, auto !important;
     }
+    /* like the home page: black star everywhere, chrome only on things you
+       can click (and the name pin on About) */
     html.star-cursor a, html.star-cursor a *,
     html.star-cursor button, html.star-cursor button *,
     html.star-cursor [role="button"], html.star-cursor [role="button"] *,
     html.star-cursor label, html.star-cursor label *,
     html.star-cursor summary, html.star-cursor summary *,
     html.star-cursor select, html.star-cursor select *,
-    html.star-cursor .project-card, html.star-cursor .project-card *,
     html.star-cursor [data-cursor="link"], html.star-cursor [data-cursor="link"] *,
-    html.star-cursor [data-delight], html.star-cursor [data-delight] *,
-    html.star-cursor .hero-name, html.star-cursor .hero-name *,
-    html.star-cursor .section-title, html.star-cursor .section-title *,
-    html.star-cursor .cs-title, html.star-cursor .cs-title *,
-    html.star-cursor .play-title-main, html.star-cursor .play-title-main *,
-    html.star-cursor .rack-sign, html.star-cursor .rack-sign *,
-    html.star-cursor .hang, html.star-cursor .hang *,
     html.star-cursor .project-card, html.star-cursor .project-card *,
-    html.star-cursor #pinStage, html.star-cursor #pinStage *,
-    html.star-cursor .shelf-item, html.star-cursor .shelf-item *,
+    html.star-cursor .hang, html.star-cursor .hang *,
     html.star-cursor .play-item, html.star-cursor .play-item *,
-    html.star-cursor .cs-song-btn, html.star-cursor .cs-song-btn * {
+    html.star-cursor .cs-song-btn, html.star-cursor .cs-song-btn *,
+    html.star-cursor #pinStage, html.star-cursor #pinStage * {
       cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23f4f4f2'/><stop offset='0.42' stop-color='%238a8a87'/><stop offset='0.5' stop-color='%23ffffff'/><stop offset='0.62' stop-color='%237a7a76'/><stop offset='1' stop-color='%231e1e1e'/></linearGradient></defs><path d='M12 1 L13.6 10.4 L23 12 L13.6 13.6 L12 23 L10.4 13.6 L1 12 L10.4 10.4 Z' fill='url(%23g)' stroke='%23222' stroke-width='0.8'/></svg>") 12 12, pointer !important;
     }
     html.star-cursor input:not([type="button"]):not([type="submit"]),
@@ -1276,6 +1260,7 @@
           </h2>
 
           <div class="vt" id="timeline">
+            <div class="vt-bar">
             <div class="tl-filters" role="group" aria-label="Filter roles">
               <button
                 class="tl-filter"
@@ -1310,14 +1295,27 @@
                 Teaching &amp; community
               </button>
             </div>
+            </div>
 
             <ol class="vt-list">
               <li class="vt-marker vt-now" aria-hidden="true">
                 <span>Now</span>
               </li>
+              <li class="vt-marker" aria-hidden="true"><span>2026</span></li>
+              <!-- TODO: confirm Duke Product Lab dates -->
+              <li class="vt-item" data-type="leadership">
+                <div class="vt-date">Aug 2026 – Present</div>
+                <span class="vt-node" aria-hidden="true"></span>
+                <div class="vt-card">
+                  <div class="vt-company">Duke Product Lab</div>
+                  <div class="vt-role">Design Lead</div>
+                  <div class="vt-date-inline">Aug 2026 – Present</div>
+                  <span class="vt-tag">Leadership</span>
+                </div>
+              </li>
               <li class="vt-marker" aria-hidden="true"><span>2025</span></li>
               <li class="vt-item" data-type="leadership">
-                <div class="vt-date">Sep 2025 –<br />May 2026</div>
+                <div class="vt-date">Sep 2025 – May 2026</div>
                 <span class="vt-node" aria-hidden="true"></span>
                 <div class="vt-card">
                   <div class="vt-company">Figma</div>
@@ -1327,7 +1325,7 @@
                 </div>
               </li>
               <li class="vt-item" data-type="coop">
-                <div class="vt-date">Jul 2025 –<br />Dec 2025</div>
+                <div class="vt-date">Jul 2025 – Dec 2025</div>
                 <span class="vt-node" aria-hidden="true"></span>
                 <div class="vt-card">
                   <div class="vt-company">Delsys</div>
@@ -1339,7 +1337,7 @@
                 </div>
               </li>
               <li class="vt-item" data-type="coop">
-                <div class="vt-date">Jul 2025 –<br />Sep 2025</div>
+                <div class="vt-date">Jul 2025 – Sep 2025</div>
                 <span class="vt-node" aria-hidden="true"></span>
                 <div class="vt-card">
                   <div class="vt-company">Sift</div>
@@ -1351,7 +1349,7 @@
                 </div>
               </li>
               <li class="vt-item" data-type="community">
-                <div class="vt-date">Jan 2025 –<br />Apr 2025</div>
+                <div class="vt-date">Jan 2025 – Apr 2025</div>
                 <span class="vt-node" aria-hidden="true"></span>
                 <div class="vt-card">
                   <div class="vt-company">Khoury College</div>
@@ -1361,8 +1359,18 @@
                 </div>
               </li>
               <li class="vt-marker" aria-hidden="true"><span>2024</span></li>
+              <li class="vt-item" data-type="leadership">
+                <div class="vt-date">Jul 2024 – May 2026</div>
+                <span class="vt-node" aria-hidden="true"></span>
+                <div class="vt-card">
+                  <div class="vt-company">Scout</div>
+                  <div class="vt-role">Project Lead · UX Lead</div>
+                  <div class="vt-date-inline">Jul 2024 – May 2026</div>
+                  <span class="vt-tag">Leadership</span>
+                </div>
+              </li>
               <li class="vt-item" data-type="coop">
-                <div class="vt-date">Jul 2024 –<br />Dec 2024</div>
+                <div class="vt-date">Jul 2024 – Dec 2024</div>
                 <span class="vt-node" aria-hidden="true"></span>
                 <div class="vt-card">
                   <div class="vt-company">Bose</div>
@@ -1375,7 +1383,7 @@
               </li>
               <li class="vt-marker" aria-hidden="true"><span>2023</span></li>
               <li class="vt-item" data-type="leadership">
-                <div class="vt-date">Jul 2023 –<br />May 2025</div>
+                <div class="vt-date">Jul 2023 – May 2025</div>
                 <span class="vt-node" aria-hidden="true"></span>
                 <div class="vt-card">
                   <div class="vt-company">Northeastern Admissions</div>
@@ -1385,7 +1393,7 @@
                 </div>
               </li>
               <li class="vt-item" data-type="community">
-                <div class="vt-date">Jul 2023 –<br />May 2024</div>
+                <div class="vt-date">Jul 2023 – May 2024</div>
                 <span class="vt-node" aria-hidden="true"></span>
                 <div class="vt-card">
                   <div class="vt-company">Kode With Klossy</div>
@@ -1616,7 +1624,7 @@
           const CLICKABLE =
             'a, button, [role="button"], input, select, textarea, label, summary, .project-card, [data-cursor="link"]';
           const DELIGHT =
-            '[data-delight], .hero-name, .section-title, .cs-title, .play-title-main, .rack-sign, .hang, .project-card, #pinStage, .shelf-item, .play-item, .cs-song-btn';
+            '[data-delight], .hero-name, .section-title, .cs-title, .play-title-main, .rack-sign, .hang, .project-card, #pinStage, .shelf-item, .play-item, .cs-song-btn, .vt-item, .involvement-item, .exp-card';
           const finePointer = window.matchMedia(
             "(hover: hover) and (pointer: fine)",
           ).matches;
@@ -1950,6 +1958,13 @@
             );
           }),
         );
+
+        // keep the filters tucked right under the fixed navbar
+        const nav = document.querySelector(".navbar");
+        const setNav = () =>
+          tl.style.setProperty("--nav-h", (nav ? nav.offsetHeight : 0) + "px");
+        setNav();
+        window.addEventListener("resize", setNav);
       })();
     </script>
     <script>
