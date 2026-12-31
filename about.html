@@ -1404,34 +1404,12 @@
       <!-- SKILLS -->
       <section class="about-section" id="skills">
         <div class="about-section-content">
-          <h2 class="about-section-title">What I <em>work with</em></h2>
-          <div class="skills-grid">
-            <div class="skill-group">
-              <div class="skill-group-label">Languages &amp; frameworks</div>
-              <div class="skill-list">
-                Java · Swift · Kotlin · Python · JavaScript · React · HTML · CSS
-                · C# · SQL
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-label">Design</div>
-              <div class="skill-list">
-                Figma · Illustrator · InDesign · Miro · Canva · Prototyping ·
-                Brand design · Video editing
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-label">Tools</div>
-              <div class="skill-list">
-                Xcode · VS Code · Visual Studio · Git · Jira · Netlify · Miro ·
-                Tableau · Slack · Google Workspace
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-label">Expertise</div>
-              <div class="skill-list">
-                UX design · Product management · Full-stack web · Mobile
-                development · Brand identity · Graphic design
+          <div class="aw" id="aw">
+            <div class="aw-pin">
+              <h2 class="about-section-title">What I <em>work with</em></h2>
+              <div class="aw-stages">
+                <div class="aw-stage aw-spot" id="awSpot" aria-hidden="true"></div>
+                <div class="aw-stage aw-list" id="awList"></div>
               </div>
             </div>
           </div>
@@ -1535,7 +1513,7 @@
       <section class="about-section" id="approach">
         <div class="about-section-content">
           <h2 class="about-section-title">
-            <em>Design! Develop! Create!</em>
+            <em>Build thoughtful products.</em>
           </h2>
           <div class="about-text">
             <p>
@@ -1756,7 +1734,7 @@
             const a = hit.closest("a");
             if (a) {
               const href = a.getAttribute("href") || "";
-              if (href.startsWith("mailto:")) return "Say hi";
+              if (href.startsWith("mailto:")) return "Copy email";
               if (/linkedin/i.test(href)) return "Let’s connect";
               if (/\.pdf$/i.test(href)) return "Open résumé";
               if (href.startsWith("#")) return "Take me there";
@@ -2265,5 +2243,55 @@
         requestAnimationFrame(frame);
       })();
     </script>
+    <script>
+      /* What I work with: spotlight that lands into a list */
+      (() => {
+        /* EDIT HERE: [skill, "where it's seen"], use "" for no note.
+           Names listed in PAGES become links in the final list. */
+        const SKILLS = [
+          ["Languages & frameworks", [["Java", ""], ["Swift", "Bose, Sift"], ["Kotlin", "Bose"], ["Python", "Momento, Delsys, Sift"], ["JavaScript", "SIN"], ["React", "CS 4550, CS 4530"], ["HTML", "SIN"], ["CSS", "SIN"], ["C#", "Delsys"], ["SQL", "Sift"]]],
+          ["Design", [["Figma", "ALIGN, Bose"], ["Illustrator", "RX Energy"], ["InDesign", "RX Energy"], ["Miro", "Task Tether"], ["Canva", ""], ["Prototyping", "Between Us, Bose"], ["Brand design", "RX Energy, ALIGN"], ["Video editing", ""]]],
+          ["Tools", [["Xcode", "Bose"], ["VS Code", ""], ["Visual Studio", "Delsys"], ["Git", "SIN"], ["Jira", "Bose, Delsys"], ["Netlify", "SIN"], ["Tableau", ""], ["Slack", ""], ["Google Workspace", ""]]],
+          ["Expertise", [["UX design", "ALIGN, Between Us"], ["Product management", "Task Tether"], ["Full-stack web", "Sift, SIN"], ["Mobile development", "Bose"], ["Brand identity", "RX Energy"], ["Graphic design", "Creative"]]],
+        ];
+        const PAGES = { "Momento": "momento.html", "ALIGN": "ALIGN.html", "Between Us": "betweenus.html", "RX Energy": "rx.html", "SIN": "sin.html", "Boozy Treats": "boozy.html", "Creative": "creative.html" };
+        const SPOT_END = 0.75; // spotlight plays for the first 75% of the scroll, then it lands
+
+        const aw = document.getElementById("aw");
+        if (!aw) return;
+        const spot = document.getElementById("awSpot"), list = document.getElementById("awList");
+        const esc = (t) => t.replace(/&/g, "&amp;");
+        const linkify = (seen) => seen.split(", ").map((p) => (PAGES[p] ? `<a href="${PAGES[p]}">${p}</a>` : p)).join(", ");
+        spot.innerHTML = SKILLS.map(([cat, items]) =>
+          `<div class="aw-row"><span class="aw-cat">${esc(cat)}</span><div class="aw-clip"><div class="aw-track">${items.map(([w, p], i) => `${i ? '<span class="aw-s">✦</span>' : ""}<span class="aw-k" data-p="${p}">${w}</span>`).join("")}</div></div></div><div class="aw-capline"><i></i><div class="aw-cap"></div></div>`
+        ).join("");
+        list.innerHTML = SKILLS.map(([cat, items]) =>
+          `<div class="aw-lrow"><span class="aw-cat">${esc(cat)}</span><div class="aw-words">${items.map(([w, p]) => `<span>${w}${p ? `<small>${linkify(p)}</small>` : ""}</span>`).join("")}</div></div>`
+        ).join("");
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+        const tracks = [...spot.querySelectorAll(".aw-track")];
+        let running = false;
+        const progress = () => { const r = aw.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); };
+        const tick = () => {
+          const p = progress(), t = Math.min(1, p / SPOT_END), landed = p > SPOT_END + 0.02;
+          spot.classList.toggle("is-off", landed);
+          list.classList.toggle("is-on", landed);
+          if (!landed) tracks.forEach((track, i) => {
+            const clip = track.parentElement, cw = clip.clientWidth, from = cw * 0.5, to = cw * 0.5 - track.scrollWidth;
+            const x = i % 2 ? to + (from - to) * t : from + (to - from) * t;
+            track.style.transform = `translateX(${x}px)`;
+            let best = null, bd = Infinity;
+            track.querySelectorAll(".aw-k").forEach((k) => { k.classList.remove("is-hot"); const d = Math.abs(x + k.offsetLeft + k.offsetWidth / 2 - cw / 2); if (d < bd) { bd = d; best = k; } });
+            const cap = clip.parentElement.nextElementSibling.querySelector(".aw-cap");
+            if (best && bd < best.offsetWidth * 0.6 + 22) { best.classList.add("is-hot"); cap.innerHTML = best.dataset.p ? `<b>${best.textContent}</b> · ${best.dataset.p}` : `<b>${best.textContent}</b>`; }
+            else cap.textContent = "";
+          });
+          if (running) requestAnimationFrame(tick);
+        };
+        new IntersectionObserver(([e]) => { if (e.isIntersecting && !running) { running = true; tick(); } else if (!e.isIntersecting) running = false; }).observe(aw);
+      })();
+    </script>
+    <script src="copy-email.js"></script>
   </body>
 </html>

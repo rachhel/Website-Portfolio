@@ -583,3 +583,34 @@ footer a:hover {
 .itinerary span:not(.itin-arrow) {
   border-radius: 999px !important;
 }
+
+/* ---------- "Copied email!" toast (copy-email.js) ---------- */
+.copy-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  z-index: 10000;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font);
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.copy-toast.is-shown {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .copy-toast {
+    transition: opacity 0.2s linear;
+    transform: translate(-50%, 0);
+  }
+}

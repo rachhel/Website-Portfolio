@@ -875,8 +875,7 @@
         ) !important;
         -webkit-text-fill-color: var(--ink, #0a0a0a);
       }
-      /* one left edge for Expertise, Work and Experience */
-      .expertise-section .section-header,
+      /* one left edge for Work and Experience */
       .chrome-works-section .section-header,
       .experience-section .section-header {
         padding: 5rem 80px 0 !important;
@@ -888,7 +887,6 @@
         padding: 0 24px;
       }
       @media (max-width: 900px) {
-        .expertise-section .section-header,
         .chrome-works-section .section-header,
         .experience-section .section-header {
           padding: 3rem 20px 0 !important;
@@ -1098,48 +1096,56 @@
         margin-top: 1.5rem !important;
       }
 
-      /* Skills is a sign on top of the rack, not a section title */
-      .expertise-section {
-        padding-top: 4rem !important;
-        padding-bottom: 4rem !important;
+      /* ---------- experience: logo leads instead of the bold name ---------- */
+      .view-all--plain::after { display: none; }
+      .exp-top--logo { min-height: 0; margin-bottom: 1.6rem; display: flex; align-items: center; justify-content: flex-start; }
+      .exp-logo-big { position: relative; display: inline-flex; align-items: center; height: 84px; }
+      .exp-logo-big img { display: block; width: auto; max-width: 100%; height: var(--logo-h, 50px); object-fit: contain; filter: none !important; opacity: 1; transition: opacity 0.35s ease; }
+      .exp-logo-big .exp-logo-color { position: absolute; left: 0; top: 50%; transform: translateY(-50%); opacity: 0; }
+      .exp-card:hover .exp-logo-color { opacity: 1; }
+      .exp-card:hover .exp-logo-mono { opacity: 0; }
+      .exp-card { transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 0.3s ease; }
+      .exp-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.07); }
+      /* each logo has a different shape, so size them by eye */
+      .exp-card:nth-child(1) .exp-logo-big { --logo-h: 50px; }  /* Delsys, wide */
+      .exp-card:nth-child(2) .exp-logo-big { --logo-h: 78px; }  /* Sift, tall */
+      .exp-card:nth-child(3) .exp-logo-big { --logo-h: 33px; }  /* Bose, very wide */
+      @media (max-width: 768px) {
+        .exp-logo-big { height: 64px; }
+        .exp-card:nth-child(1) .exp-logo-big { --logo-h: 40px; }
+        .exp-card:nth-child(2) .exp-logo-big { --logo-h: 60px; }
+        .exp-card:nth-child(3) .exp-logo-big { --logo-h: 26px; }
       }
-      .rack-sign {
-        display: block !important;
-        text-align: center;
-        font-size: clamp(1.5rem, 2.2vw, 2rem) !important;
-        line-height: 1 !important;
-        letter-spacing: -0.03em !important;
-        margin: 0 0 14px !important;
+      @media (hover: none) { .exp-card:hover { transform: none; box-shadow: none; } }
+
+      /* ---------- work: "see more" with a peek of creative ---------- */
+      .chrome-works-section .see-more-footer { border: 0 !important; display: flex; justify-content: flex-start; margin: 0 !important; padding: 2.75rem 200px 0 !important; }
+      .see-more { display: inline-flex; align-items: center; gap: 22px; color: var(--ink, #0a0a0a); text-decoration: none; }
+      .see-more:hover { color: var(--ink, #0a0a0a); }
+      .see-more-stack { position: relative; width: 120px; height: 80px; flex: none; transition: margin 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+      .see-more-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius, 6px); background: #eee; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12); transition: transform 0.45s cubic-bezier(0.3, 1.4, 0.5, 1); }
+      .see-more-stack img:nth-child(1) { transform: rotate(-8deg); }
+      .see-more-stack img:nth-child(2) { transform: rotate(-3deg); }
+      .see-more-stack img:nth-child(3) { transform: rotate(3deg); }
+      .see-more-stack img:nth-child(4) { transform: rotate(7deg); }
+      .see-more:hover .see-more-stack { margin: 0 46px; }
+      .see-more:hover .see-more-stack img:nth-child(1) { transform: translateX(-46px) rotate(-14deg); }
+      .see-more:hover .see-more-stack img:nth-child(2) { transform: translateX(-16px) rotate(-5deg); }
+      .see-more:hover .see-more-stack img:nth-child(3) { transform: translateX(16px) rotate(5deg); }
+      .see-more:hover .see-more-stack img:nth-child(4) { transform: translateX(46px) rotate(14deg); }
+      .see-more-text { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -0.045em; line-height: 1; }
+      .see-more-text small { display: block; font-size: 0.9rem; letter-spacing: 0; color: #8a8a8a; margin-top: 6px; }
+      .see-more-arrow { font-size: 1.8rem; transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
+      .see-more:hover .see-more-arrow { transform: translateX(10px); }
+      .see-more:focus-visible { outline: 2px solid var(--ink, #0a0a0a); outline-offset: 8px; border-radius: 8px; }
+      @media (max-width: 768px) {
+        .chrome-works-section .see-more-footer { padding: 2rem 20px 0 !important; }
+        .see-more { gap: 16px; }
+        .see-more-stack { width: 92px; height: 62px; }
+        .see-more-text { font-size: 1.8rem; }
       }
-      .rack-sign .letter {
-        display: inline-block;
-      }
-      .expertise-section .rail-bar {
-        position: relative;
-        overflow: visible;
-      }
-      /* little knobs on the ends of the rail, like a real garment rack */
-      .expertise-section .rail-bar::before,
-      .expertise-section .rail-bar::after {
-        content: "";
-        position: absolute;
-        top: -3.5px;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: #0a0a0a;
-      }
-      .expertise-section .rail-bar::before {
-        left: -4px;
-      }
-      .expertise-section .rail-bar::after {
-        right: -4px;
-      }
-      @media (max-width: 900px) {
-        .expertise-section {
-          padding-top: 3rem !important;
-          padding-bottom: 3rem !important;
-        }
+      @media (prefers-reduced-motion: reduce) {
+        .see-more-stack, .see-more-stack img, .see-more-arrow { transition: none; }
       }
     </style>
     <!-- site-wide look: keep this as the last stylesheet -->
@@ -1148,7 +1154,6 @@
       /* fewer lines: only the rule under the hero stays (it separates the
          intro from the details). Everything else is separated by space. */
       #mainNav,
-      .expertise-section,
       .chrome-works-section,
       .experience-section,
       .chrome-works-section .section-footer {
@@ -1426,78 +1431,6 @@
       </div>
     </section>
 
-    <!-- Expertise: hang tags -->
-    <div class="expertise-section">
-      <div class="tag-rail">
-        <h2 class="section-title rack-sign">Skills</h2>
-        <div class="rail-bar" aria-hidden="true"></div>
-        <div class="tag-row">
-          <div class="hang">
-            <span class="hang-string" aria-hidden="true"></span>
-            <button
-              class="hang-tag"
-              type="button"
-              aria-pressed="false"
-              aria-label="Product. Flip to see tools: User research, Product strategy, PRDs, A/B testing, Analytics, Jira, Miro."
-            >
-              <span class="tag-face tag-front">
-                <span class="tag-title">Product</span>
-                <span class="tag-hint">Flip ↻</span>
-              </span>
-              <span class="tag-face tag-back">
-                <span class="tag-tools-list"
-                  ><span>User research</span><span>Product strategy</span
-                  ><span>PRDs · A/B testing</span><span>Analytics</span
-                  ><span>Jira · Miro</span></span
-                >
-              </span>
-            </button>
-          </div>
-          <div class="hang">
-            <span class="hang-string" aria-hidden="true"></span>
-            <button
-              class="hang-tag"
-              type="button"
-              aria-pressed="false"
-              aria-label="Design. Flip to see tools: Figma, Illustrator, InDesign, Prototyping, Design systems."
-            >
-              <span class="tag-face tag-front">
-                <span class="tag-title">Design</span>
-                <span class="tag-hint">Flip ↻</span>
-              </span>
-              <span class="tag-face tag-back">
-                <span class="tag-tools-list"
-                  ><span>Figma</span><span>Illustrator</span
-                  ><span>InDesign</span><span>Prototyping</span
-                  ><span>Design systems</span></span
-                >
-              </span>
-            </button>
-          </div>
-          <div class="hang">
-            <span class="hang-string" aria-hidden="true"></span>
-            <button
-              class="hang-tag"
-              type="button"
-              aria-pressed="false"
-              aria-label="Computer Science. Flip to see tools: Java, Kotlin, React, Swift, Python, SQL, C#/WPF."
-            >
-              <span class="tag-face tag-front">
-                <span class="tag-title">Computer<br />Science</span>
-                <span class="tag-hint">Flip ↻</span>
-              </span>
-              <span class="tag-face tag-back">
-                <span class="tag-tools-list"
-                  ><span>Java · Kotlin</span><span>React</span><span>Swift</span
-                  ><span>Python · SQL</span><span>C#/WPF</span></span
-                >
-              </span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- Chrome Works Section -->
     <div class="chrome-works-section" id="work">
       <div class="section-header">
@@ -1741,8 +1674,17 @@
         </div>
       </div>
 
-      <div class="section-footer">
-        <a href="#work" class="view-all">All projects</a>
+      <div class="section-footer see-more-footer">
+        <a class="see-more" href="creative.html" data-delight>
+          <span class="see-more-stack" aria-hidden="true">
+            <img src="assets/gallery/peacock.png" alt="" loading="lazy" />
+            <img src="assets/SINcover.png" alt="" loading="lazy" />
+            <img src="assets/gallery/gall2.png" alt="" loading="lazy" />
+            <img src="assets/play/vogue.png" alt="" loading="lazy" />
+          </span>
+          <span class="see-more-text">See more<small>on Creative</small></span>
+          <span class="see-more-arrow" aria-hidden="true">→</span>
+        </a>
       </div>
     </div>
 
@@ -1764,21 +1706,14 @@
       <div class="exp-grid">
         <div class="exp-card">
           <div class="exp-card-inner">
-            <div class="exp-top">
-              <img
-                class="exp-logo"
-                src="assets/logos/delsys.png"
-                alt="Delsys logo"
-                onerror="
-                  if (!this.dataset.tried) {
-                    this.dataset.tried = 1;
-                    this.src = this.src.replace(/\.svg$/, '.png');
-                  } else this.remove();
-                "
-              />
+            <div class="exp-top exp-top--logo">
+              <span class="exp-logo-big">
+                <img class="exp-logo-mono" src="assets/logos/delsys-black.png" alt="Delsys" />
+                <img class="exp-logo-color" src="assets/logos/delsys-color.png" alt="" aria-hidden="true" />
+              </span>
             </div>
-            <div class="exp-company">Delsys</div>
-            <div class="exp-role">UI/UX Software Engineering Co-op</div>
+            <div class="exp-company visually-hidden">Delsys</div>
+            <div class="exp-role">UI/UX Software Engineering Co&#8209;op</div>
             <div class="exp-date">Jul to Dec 2025 · Biomedical</div>
             <div class="exp-divider"></div>
             <div class="exp-body">
@@ -1806,21 +1741,14 @@
 
         <div class="exp-card">
           <div class="exp-card-inner">
-            <div class="exp-top">
-              <img
-                class="exp-logo"
-                src="assets/logos/sift.png"
-                alt="Sift logo"
-                onerror="
-                  if (!this.dataset.tried) {
-                    this.dataset.tried = 1;
-                    this.src = this.src.replace(/\.svg$/, '.png');
-                  } else this.remove();
-                "
-              />
+            <div class="exp-top exp-top--logo">
+              <span class="exp-logo-big">
+                <img class="exp-logo-mono" src="assets/logos/sift-black.png" alt="Sift" />
+                <img class="exp-logo-color" src="assets/logos/sift-color.png" alt="" aria-hidden="true" />
+              </span>
             </div>
-            <div class="exp-company">Sift</div>
-            <div class="exp-role">Software Engineering Co-op</div>
+            <div class="exp-company visually-hidden">Sift</div>
+            <div class="exp-role">Software Engineering Co&#8209;op</div>
             <div class="exp-date">Jul to Sep 2025 · Fashion Tech</div>
             <div class="exp-divider"></div>
             <div class="exp-body">
@@ -1848,21 +1776,14 @@
 
         <div class="exp-card">
           <div class="exp-card-inner">
-            <div class="exp-top">
-              <img
-                class="exp-logo"
-                src="assets/logos/bose.png"
-                alt="Bose logo"
-                onerror="
-                  if (!this.dataset.tried) {
-                    this.dataset.tried = 1;
-                    this.src = this.src.replace(/\.svg$/, '.png');
-                  } else this.remove();
-                "
-              />
+            <div class="exp-top exp-top--logo">
+              <span class="exp-logo-big">
+                <img class="exp-logo-mono" src="assets/logos/bose-black.png" alt="Bose" />
+                <img class="exp-logo-color" src="assets/logos/bose-color.png" alt="" aria-hidden="true" />
+              </span>
             </div>
-            <div class="exp-company">Bose</div>
-            <div class="exp-role">Mobile App Software Engineering Co-op</div>
+            <div class="exp-company visually-hidden">Bose</div>
+            <div class="exp-role">Mobile App Software Engineering Co&#8209;op</div>
             <div class="exp-date">Jul to Dec 2024 · iOS &amp; Android</div>
             <div class="exp-divider"></div>
             <div class="exp-body">
@@ -2659,7 +2580,7 @@
             const a = hit.closest("a");
             if (a) {
               const href = a.getAttribute("href") || "";
-              if (href.startsWith("mailto:")) return "Say hi";
+              if (href.startsWith("mailto:")) return "Copy email";
               if (/linkedin/i.test(href)) return "Let’s connect";
               if (/\.pdf$/i.test(href)) return "Open résumé";
               if (href.startsWith("#")) return "Take me there";
@@ -2939,28 +2860,6 @@
         { passive: true },
       );
 
-      /* ---------- expertise hang tags ---------- */
-      document.querySelectorAll(".hang-tag").forEach((tag) => {
-        tag.addEventListener("click", () => {
-          const flipped = tag.classList.toggle("is-flipped");
-          tag.setAttribute("aria-pressed", String(flipped));
-        });
-      });
-      // a little swing when the tags scroll into view
-      const rail = document.querySelector(".tag-rail");
-      if (rail && "IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          ([entry]) => {
-            if (entry.isIntersecting) {
-              rail.classList.add("is-in");
-              io.disconnect();
-            }
-          },
-          { threshold: 0.4 },
-        );
-        io.observe(rail);
-      }
-
       /* ---------- runway mini game ---------- */
       (function () {
         const stage = document.getElementById("runwayStage");
@@ -3024,6 +2923,7 @@
           model.y = 0;
           model.vy = 0;
           scoreEl.textContent = "000";
+          reached = 0; // start the city trail over on every new run
         };
 
         const jump = () => {
@@ -4061,14 +3961,7 @@
           document.fonts.ready.then(() => state !== "play" && draw());
       })();
 
-      /* ---------- scroll reveals ---------- */
-      if (window.ScrollReveal) {
-        ScrollReveal().reveal(".rack-sign", {
-          origin: "bottom",
-          distance: "50px",
-          duration: 800,
-        });
-      }
     </script>
+    <script src="copy-email.js"></script>
   </body>
 </html>

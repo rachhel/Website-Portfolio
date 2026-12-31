@@ -1627,7 +1627,7 @@
             const a = hit.closest("a");
             if (a) {
               const href = a.getAttribute("href") || "";
-              if (href.startsWith("mailto:")) return "Say hi";
+              if (href.startsWith("mailto:")) return "Copy email";
               if (/linkedin/i.test(href)) return "Let’s connect";
               if (/\.pdf$/i.test(href)) return "Open résumé";
               if (href.startsWith("#")) return "Take me there";
@@ -1853,5 +1853,6 @@
       window.addEventListener("scroll", updateActive, { passive: true });
       updateActive();
     </script>
+    <script src="copy-email.js"></script>
   </body>
 </html>

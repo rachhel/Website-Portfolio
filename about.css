@@ -723,3 +723,48 @@ footer a.text-light:hover {
     text-align: center !important;
   }
 }
+
+/* ── WHAT I WORK WITH: spotlight that lands into a list ── */
+/* grid items default to min-width:auto, which lets the long sliding rows push the page wider */
+#skills, #skills .about-section-content, .aw, .aw-pin, .aw-stages, .aw-stage { min-width: 0; max-width: 100%; }
+#skills > .about-section-content { grid-column: 1 / -1; }
+.aw { position: relative; height: 230vh; }
+.aw-pin { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+.aw-pin .about-section-title { margin-bottom: 2rem; }
+.aw-stages { display: grid; }
+.aw-stage { grid-area: 1 / 1; transition: opacity 0.45s ease, transform 0.45s ease; }
+.aw-cat { width: 180px; flex: none; text-align: center; font-size: 0.78rem; border: 1px solid var(--ink, #0a0a0a); border-radius: 999px; padding: 5px 10px; white-space: nowrap; }
+/* spotlight */
+.aw-row { display: flex; align-items: center; gap: 22px; }
+.aw-clip { overflow: hidden; flex: 1; min-width: 0; -webkit-mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.aw-track { display: flex; align-items: center; gap: 22px; width: max-content; white-space: nowrap; font-size: clamp(1.9rem, 3.4vw, 3.2rem); letter-spacing: -0.05em; line-height: 1.12; will-change: transform; }
+.aw-track .aw-k { color: transparent; -webkit-text-stroke: 1px #cfcfcf; transition: color 0.25s, -webkit-text-stroke-color 0.25s; }
+.aw-track .aw-k.is-hot { color: var(--ink, #0a0a0a); -webkit-text-stroke-color: var(--ink, #0a0a0a); }
+.aw-track .aw-s { font-size: 0.45em; color: #cfcfcf; }
+.aw-capline { display: flex; gap: 22px; margin: 0 0 8px; }
+.aw-capline i { width: 180px; flex: none; }
+.aw-cap { flex: 1; text-align: center; font-size: 0.78rem; color: #8a8a8a; min-height: 1.2em; }
+.aw-cap b { color: var(--ink, #0a0a0a); font-weight: 500; }
+/* final list */
+.aw-list { opacity: 0; transform: translateY(20px); pointer-events: none; }
+.aw-list.is-on { opacity: 1; transform: none; pointer-events: auto; }
+.aw-spot.is-off { opacity: 0; transform: translateY(-20px); }
+.aw-lrow { display: grid; grid-template-columns: 180px 1fr; gap: 22px; align-items: start; border-top: 0.5px solid rgba(0, 0, 0, 0.12); padding: 14px 0; }
+.aw-lrow .aw-cat { margin-top: 2px; }
+.aw-words { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: clamp(1.1rem, 1.6vw, 1.4rem); letter-spacing: -0.03em; line-height: 1.2; color: var(--ink, #0a0a0a); }
+.aw-words small { display: block; font-size: 0.68rem; letter-spacing: 0; color: #9a9a9a; margin-top: 2px; }
+.aw-words small a { color: #555; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 900px) {
+  .aw-cat, .aw-capline i { width: 150px; font-size: 0.66rem; padding: 5px 6px; }
+  .aw-lrow { grid-template-columns: 1fr; gap: 8px; padding: 10px 0; }
+  .aw-lrow .aw-cat { width: auto; justify-self: start; margin: 0; }
+  .aw-words { font-size: 1rem; gap: 4px 14px; }
+  .aw-words small { font-size: 0.62rem; }
+  .aw-pin .about-section-title { margin-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aw { height: auto; }
+  .aw-pin { position: static; height: auto; }
+  .aw-spot { display: none; }
+  .aw-list { opacity: 1; transform: none; pointer-events: auto; }
+}
